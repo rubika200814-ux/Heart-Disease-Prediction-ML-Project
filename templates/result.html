@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Result</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+
+            background: #f3f6fb;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+
+        }
+
+        .result-box {
+
+            background: white;
+
+            width: 100%;
+
+            max-width: 550px;
+
+            padding: 45px 35px;
+
+            text-align: center;
+
+            border-radius: 15px;
+
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+
+        }
+
+        .icon {
+
+            font-size: 55px;
+
+            margin-bottom: 20px;
+
+        }
+
+        h1 {
+
+            color: #163b55;
+
+            font-size: 27px;
+
+            margin-bottom: 15px;
+
+        }
+
+        .result-text {
+
+            font-size: 17px;
+
+            margin: 20px 0;
+
+            line-height: 1.6;
+
+        }
+
+        .positive {
+
+            color: #d94848;
+
+            font-weight: bold;
+
+        }
+
+        .negative {
+
+            color: #198754;
+
+            font-weight: bold;
+
+        }
+
+        .info {
+
+            background: #edf7fa;
+
+            padding: 16px;
+
+            border-radius: 8px;
+
+            color: #526777;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            margin-top: 25px;
+
+        }
+
+        .back-btn {
+
+            display: inline-block;
+
+            margin-top: 28px;
+
+            padding: 14px 25px;
+
+            background: #176b87;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 7px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+
+        }
+
+        .back-btn:hover {
+
+            background: #104e68;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="result-box">
+
+
+    {% if prediction == 1 %}
+
+
+        <div class="icon">⚠️</div>
+
+        <h1>Prediction Generated</h1>
+
+        <div class="result-text">
+
+            The model predicted:
+
+            <br><br>
+
+            <span class="positive">
+
+                Heart Disease Indicated
+
+            </span>
+
+        </div>
+
+
+    {% elif prediction == 0 %}
+
+
+        <div class="icon">✓</div>
+
+        <h1>Prediction Generated</h1>
+
+        <div class="result-text">
+
+            The model predicted:
+
+            <br><br>
+
+            <span class="negative">
+
+                No Heart Disease Indicated
+
+            </span>
+
+        </div>
+
+
+    {% else %}
+
+
+        <div class="icon">ℹ️</div>
+
+        <h1>Prediction Generated</h1>
+
+        <div class="result-text">
+
+            Model output:
+
+            <b>{{ prediction }}</b>
+
+        </div>
+
+
+    {% endif %}
+
+
+    <div class="info">
+
+        This result is generated using a trained machine learning model.
+
+        It is a prototype prediction, not a medical diagnosis.
+
+        Please consult a qualified healthcare professional for medical assessment.
+
+    </div>
+
+
+    <a href="/" class="back-btn">
+
+        ← BACK TO HOME
+
+    </a>
+
+
+</div>
+
+
+</body>
+
+</html>
